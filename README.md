@@ -226,3 +226,5 @@ Issues and pull requests are welcome. The most useful thing you can send is a sp
 ## Licence
 
 MIT. Copyright (c) 2026 Marxk Madhavan. See [LICENSE](LICENSE).
+
+Built by Marxk Madhavan at [LOOP](https://loop.com.sg), Singapore.
