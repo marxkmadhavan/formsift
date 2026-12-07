@@ -1,0 +1,19 @@
+{
+  "name": "marxkmadhavan/formsift",
+  "description": "Spam filtering for small-business contact forms without a CAPTCHA: a phone format gate and an explainable content score. One PHP file, no dependencies, no third-party calls.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["spam", "contact-form", "captcha-alternative", "anti-spam", "phone-validation", "no-captcha"],
+  "homepage": "https://github.com/marxkmadhavan/formsift",
+  "support": {
+    "issues": "https://github.com/marxkmadhavan/formsift/issues",
+    "source": "https://github.com/marxkmadhavan/formsift",
+    "security": "https://github.com/marxkmadhavan/formsift/security/policy"
+  },
+  "authors": [
+    { "name": "Marxk Madhavan", "homepage": "https://github.com/marxkmadhavan" }
+  ],
+  "require": { "php": ">=8.1" },
+  "autoload": { "psr-4": { "Formsift\\": "src/" } },
+  "scripts": { "test": ["php tests/run.php", "node tests/patterns.js"] }
+}

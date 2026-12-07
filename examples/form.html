@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>formsift example</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; color: #222; }
+  label { display: block; margin: 16px 0 4px; font-weight: 600; font-size: 14px; }
+  input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; border: 1px solid #ccc; border-radius: 6px; }
+  .phone { display: flex; gap: 8px; }
+  .phone select { flex: 0 0 7.5rem; width: 7.5rem; }
+  .phone input { flex: 1 1 auto; min-width: 0; }
+  small { color: #666; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .status { margin: 16px 0 0; min-height: 1.5em; }
+  .status.err { color: #b3261e; } .status.ok { color: #1e7d44; }
+  button { margin-top: 20px; padding: 12px 24px; border: 0; border-radius: 999px; background: #222; color: #fff; font: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Contact us</h1>
+<form method="post" action="handler.php">
+  <label for="name">Name</label>
+  <input id="name" name="name" required maxlength="200" autocomplete="name">
+
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required autocomplete="email">
+
+  <label for="phone">Phone</label>
+  <span class="phone">
+    <select name="phone_cc" data-fs-cc data-fs-default="+65" aria-label="Country code" autocomplete="tel-country-code">
+      <option value="+65" selected>SG +65</option>
+      <option value="+60">MY +60</option>
+      <option value="+62">ID +62</option>
+      <option value="+852">HK +852</option>
+      <option value="+86">CN +86</option>
+      <option value="+91">IN +91</option>
+      <option value="+61">AU +61</option>
+      <option value="+44">UK +44</option>
+      <option value="+1">US/CA +1</option>
+      <option value="other">Other</option>
+    </select>
+    <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national"
+           pattern="\+?[\d\s\(\)\-\.]{7,20}" data-fs-phone aria-describedby="phone-hint">
+  </span>
+  <small id="phone-hint">Outside Singapore? Choose your country code.</small>
+
+  <label for="message">Message</label>
+  <textarea id="message" name="message" rows="5" required maxlength="5000"></textarea>
+
+  <!-- bot trap: off-screen, not display:none (some bots skip hidden inputs). The name is one
+       browser autofill doesn't recognise, so it won't fill it for a real visitor. -->
+  <p class="hp" aria-hidden="true"><label>Leave empty <input name="fs_hp" tabindex="-1" autocomplete="off"></label></p>
+  <input type="hidden" name="t" id="t">
+  <button type="submit">Send</button>
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+<script>
+(function () {
+  var f = document.querySelector('form'), st = f.querySelector('.status');
+  document.getElementById('t').value = Math.floor(Date.now() / 1000);
+  function show(ok, msg) { st.className = 'status ' + (ok ? 'ok' : 'err'); st.textContent = msg; }
+  // No-JS fallback lands here with ?sent=1 or ?error=<key>. Only known keys are shown, so a
+  // crafted link can't put its own text on this page.
+  var ERR = { fields: 'Please fill in your name, a valid email and a message.',
+    long: 'Please keep your message under 5,000 characters.',
+    phone: 'Please check your phone number, or choose your country code.',
+    rate: 'Too many messages just now. Please try again later.',
+    mail: 'We could not send that. Please email us directly.',
+    setup: 'This form is not set up yet. Please email us directly.' };
+  var q = new URLSearchParams(location.search);
+  if (q.get('sent')) show(true, 'Thank you, we have your message.');
+  if (q.get('error')) show(false, ERR[q.get('error')] || 'Something went wrong. Please try again.');
+  // With JS: send in the background, keep what the visitor typed, show the server's answer.
+  f.addEventListener('submit', function (e) {
+    if (!f.checkValidity()) return;                 // the browser shows its own messages
+    e.preventDefault();
+    show(true, 'Sending…');
+    fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.ok) { f.reset(); show(true, 'Thank you, we have your message.'); }
+        else show(false, d.error || 'Something went wrong. Please try again.');
+      })
+      .catch(function () { show(false, 'Network problem. Please try again.'); });
+  });
+})();
+</script>
+<script src="../js/country-code.js"></script>
+</body>
+</html>
