@@ -8,6 +8,8 @@ Spam filtering for a small business's website contact form, without a CAPTCHA. O
 
 A plain PHP contact form that must not load anyone else's script: no Google, no Cloudflare, nothing that raises a consent or data-transfer question. You can read the whole thing in ten minutes and every decision it makes comes with a named reason.
 
+**You decide what counts as spam.** What's spam for one business is a lead for another: "we need help with SEO services" is junk to a tuition centre and the best enquiry an agency gets all week. So the phrase list is yours (and off until you set it), and so are the blocked sender domains and how strict the score is. When a message is flagged you see which rules fired, so you can change the one that was wrong. Anything beyond the [options](#options) is one readable file you can edit.
+
 It is strongest where local phone numbers are **not** 10 digits (Singapore and Hong Kong: 8), because that is where its main check works. See [How it decides](#how-it-decides).
 
 If you can accept a third-party script, [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) stops more bots with no tuning. Use that. See [Why not something else](#why-not-something-else).
